@@ -1,0 +1,7 @@
+20:00:47  Running with dbt=1.10.23
+20:00:47  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+20:00:49  Registered adapter: snowflake=1.10.8
+20:00:49  Unable to do partial parsing because config vars, config profile, or config target have changed
+20:00:49  Unable to do partial parsing because profile has changed
+20:00:49  Unable to do partial parsing because a project dependency has been added
+20:00:52  Performance info: dbt/target/perf_info.json

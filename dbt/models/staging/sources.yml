@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: retail_raw
+    database: "{{ target.database }}"
+    schema: RAW
+    tables:
+      - name: sales
+      - name: returns
+      - name: inventory

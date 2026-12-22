@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.pem
+*.p8
+work/
+dbt/target/
+dbt/logs/
+dbt/.user.yml

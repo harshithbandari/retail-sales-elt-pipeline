@@ -1,0 +1,12 @@
+test_copy_sql_uses_validated_entity_and_date (test_cloud_sql.CloudSQLSafetyTest.test_copy_sql_uses_validated_entity_and_date) ... ok
+test_bad_inventory_rolls_back (test_local.LocalPipelineTest.test_bad_inventory_rolls_back) ... ok
+test_daily_increment_and_replay (test_local.LocalPipelineTest.test_daily_increment_and_replay) ... ok
+test_duplicate_rolls_back_all_tables (test_local.LocalPipelineTest.test_duplicate_rolls_back_all_tables) ... ok
+test_immutable_partition (test_local.LocalPipelineTest.test_immutable_partition) ... ok
+test_orphan_return_rolls_back (test_local.LocalPipelineTest.test_orphan_return_rolls_back) ... ok
+test_report_matches_source (test_local.LocalPipelineTest.test_report_matches_source) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.072s
+
+OK

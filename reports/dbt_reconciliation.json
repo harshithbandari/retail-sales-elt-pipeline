@@ -1,0 +1,18 @@
+{
+  "fact_counts": {
+    "sales": 480,
+    "returns": 50,
+    "inventory": 60
+  },
+  "raw_counts": {
+    "sales": 480,
+    "returns": 50,
+    "inventory": 60
+  },
+  "daily_kpi_reconciliation": "4/4 dates match generator exactly",
+  "source_rows_expected": {
+    "sales": 480,
+    "returns": 50,
+    "inventory": 60
+  }
+}

@@ -1,0 +1,126 @@
+version: 2
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+      - name: year
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+      - name: day
+        data_tests: [not_null]
+  - name: dim_product
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+      - name: product_name
+        data_tests: [not_null]
+      - name: category
+        data_tests: [not_null]
+  - name: dim_store
+    columns:
+      - name: store_id
+        data_tests: [not_null, unique]
+      - name: city
+        data_tests: [not_null]
+  - name: fact_sales
+    columns:
+      - name: sale_id
+        data_tests: [not_null, unique]
+      - name: quantity
+        data_tests: [not_null]
+      - name: unit_price_cents
+        data_tests: [not_null]
+      - name: gross_cents
+        data_tests: [not_null]
+      - name: loaded_at
+        data_tests: [not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+  - name: fact_inventory
+    columns:
+      - name: snapshot_id
+        data_tests: [not_null, unique]
+      - name: on_hand
+        data_tests: [not_null]
+      - name: loaded_at
+        data_tests: [not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+  - name: fact_returns
+    columns:
+      - name: return_id
+        data_tests: [not_null, unique]
+      - name: quantity
+        data_tests: [not_null]
+      - name: refund_cents
+        data_tests: [not_null]
+      - name: loaded_at
+        data_tests: [not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+      - name: sale_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_sales')
+                field: sale_id

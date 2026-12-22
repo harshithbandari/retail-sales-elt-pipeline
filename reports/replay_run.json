@@ -1,0 +1,23 @@
+{
+  "load_outcomes": {
+    "2026-01-01": "skipped unchanged batch",
+    "2026-01-02": "skipped unchanged batch",
+    "2026-01-03": "skipped unchanged batch"
+  },
+  "checks": {
+    "referential_integrity": true,
+    "source_to_fact_reconciliation": true,
+    "nonnegative_net_sales": true
+  },
+  "fact_rows": {
+    "sales": 360,
+    "returns": 39,
+    "inventory": 45
+  },
+  "raw_rows": {
+    "inventory": 45,
+    "returns": 39,
+    "sales": 360
+  },
+  "batches": 3
+}
